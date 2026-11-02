@@ -1,5 +1,10 @@
 const productTones = ['walnut', 'copper', 'forest', 'sage', 'gold', 'clay']
 
+const genericCategoryPattern = /^(loveleeva )?(collection|goods)$/i
+const luffaPattern = /\b(?:loofah?|luffa|loffa)s?\b/i
+const soapPattern = /\bsoaps?\b/i
+const woodcraftPattern = /\b(?:board|cherry|hickory|maple|oak|pine|pipe|poplar|poppler|scraper|tray|walnut|wood|wooden)\b/i
+
 function slugify(value) {
   return value
     .toLowerCase()
@@ -8,11 +13,20 @@ function slugify(value) {
     .replace(/(^-|-$)/g, '')
 }
 
+function storefrontCategoryLabel(categoryLabel, productName) {
+  if (!genericCategoryPattern.test(categoryLabel)) return categoryLabel
+  if (luffaPattern.test(productName)) return 'Luffa'
+  if (soapPattern.test(productName)) return 'Soaps'
+  if (woodcraftPattern.test(productName)) return 'Woodcraft'
+
+  return 'LoveLeeVA Collection'
+}
+
 export function normalizeStoreProduct(product, index) {
   const rawCategoryLabel = product.categoryLabel || 'LoveLeeVA Goods'
-  const categoryLabel = /^(loveleeva )?goods$/i.test(rawCategoryLabel.trim())
-    ? 'LoveLeeVA Collection'
-    : rawCategoryLabel
+  const trimmedCategoryLabel = rawCategoryLabel.trim()
+  const productName = product.name || 'Handmade good'
+  const categoryLabel = storefrontCategoryLabel(trimmedCategoryLabel, productName)
   const inventoryCount = Math.max(0, Math.floor(Number(product.inventoryCount) || 0))
   const hasDescription = Boolean(product.description?.trim())
 
@@ -20,7 +34,7 @@ export function normalizeStoreProduct(product, index) {
     id: String(product.id),
     odooId: Number(product.odooId),
     sku: product.sku || null,
-    name: product.name,
+    name: productName,
     category: slugify(categoryLabel) || 'goods',
     categoryLabel,
     price: Number(product.price) || 0,
@@ -30,7 +44,7 @@ export function normalizeStoreProduct(product, index) {
     badge: inventoryCount === 1 ? 'One available' : null,
     inventoryCount,
     image: product.imageUrl || null,
-    imageAlt: product.name,
+    imageAlt: productName,
     tone: productTones[index % productTones.length],
   }
 }

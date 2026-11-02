@@ -7,6 +7,8 @@
 - [Home](https://loveleeva.com/): Overview of LoveLeeVA and its community mission.
 - [About](https://loveleeva.com/about/): Background, values, and local focus.
 - [Shop](https://loveleeva.com/shop/): Handcrafted goods and storefront information.
+- [Wooden Board Care Guide](https://loveleeva.com/how-to-care-for-a-wooden-charcuterie-board/): How to clean, dry, oil, store, and maintain a handcrafted wooden charcuterie board.
+- [Walnut vs. Oak vs. Maple](https://loveleeva.com/wormy-walnut-vs-red-oak-vs-maple-cutting-boards/): Comparison of three board woods by grain, working feel, maintenance, and intended use.
 - [Customized](https://loveleeva.com/customized/): Custom-order information and request form.
 - [Contact](https://loveleeva.com/contact/): Official contact information.
 
@@ -20,6 +22,7 @@
 - [Lee County Guide](https://loveleeva.com/lee-county-virginia-guide/): Guide to Lee County, Virginia.
 - [Cumberland Gap Guide](https://loveleeva.com/cumberland-gap-national-historical-park-guide/): Visitor guide to overlooks, trails, historic sites, and nearby Lee County stops at Cumberland Gap National Historical Park.
 - [Southwest Virginia Road Trip Guide](https://loveleeva.com/southwest-virginia-road-trip-guide/): A two-day Lee County itinerary connecting Wilderness Road, Cumberland Gap, local towns, businesses, and events.
+- [Discover Lee VA](https://loveleeva.com/discover-lee-va/): The story and local partnership behind DiscoverLeeVA.com, a digital portal for Lee County travel, businesses, events, and Appalachian heritage.
 
 ## Policies
 

@@ -1,9 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import ProductVisual from '../components/ProductVisual.jsx'
 import { useCart } from '../lib/cartContext.js'
 import { useCatalog } from '../lib/catalogContext.js'
-import { formatMoney, isRandomizedScraperProduct } from '../lib/products.js'
+import {
+  createProductCategories,
+  formatMoney,
+  isRandomizedScraperProduct,
+} from '../lib/products.js'
+
+const woodcraftCategory = 'woodcraft'
 
 const materialFilters = [
   { value: 'walnut', label: 'Walnut', pattern: /walnut/i },
@@ -16,7 +22,9 @@ const materialFilters = [
 ]
 
 export default function Shop() {
+  const [activeCategory, setActiveCategory] = useState('all')
   const [activeMaterial, setActiveMaterial] = useState('all')
+  const [searchParams, setSearchParams] = useSearchParams()
   const [sortBy, setSortBy] = useState('featured')
   const [inStockOnly, setInStockOnly] = useState(false)
   const [activeImageProduct, setActiveImageProduct] = useState(null)
@@ -28,19 +36,81 @@ export default function Shop() {
     () => products.filter((product) => !isRandomizedScraperProduct(product)),
     [products],
   )
+  const availableCategories = useMemo(
+    () => createProductCategories(shopProducts).map((category) => ({
+      ...category,
+      count: category.value === 'all'
+        ? shopProducts.length
+        : shopProducts.filter((product) => product.category === category.value).length,
+    })),
+    [shopProducts],
+  )
+  const woodcraftProducts = useMemo(
+    () => shopProducts.filter((product) => product.category === woodcraftCategory),
+    [shopProducts],
+  )
 
   const availableMaterials = useMemo(
     () => materialFilters.flatMap((material) => {
-      const count = shopProducts.filter((product) => material.pattern.test(product.name)).length
+      const count = woodcraftProducts.filter((product) => material.pattern.test(product.name)).length
       return count ? [{ ...material, count }] : []
     }),
-    [shopProducts],
+    [woodcraftProducts],
   )
+  const requestedCategory = searchParams.get('category')?.toLowerCase()
+  const requestedMaterial = searchParams.get('wood')?.toLowerCase()
+
+  useEffect(() => {
+    const isKnownCategory = availableCategories.some((category) => category.value === requestedCategory)
+    const isKnownMaterial = materialFilters.some((material) => material.value === requestedMaterial)
+    const nextCategory = isKnownCategory
+      ? requestedCategory
+      : isKnownMaterial
+        ? woodcraftCategory
+        : 'all'
+    const filterFrame = window.requestAnimationFrame(() => {
+      setActiveCategory(nextCategory)
+      setActiveMaterial(
+        isKnownMaterial && (nextCategory === 'all' || nextCategory === woodcraftCategory)
+          ? requestedMaterial
+          : 'all',
+      )
+    })
+
+    return () => window.cancelAnimationFrame(filterFrame)
+  }, [availableCategories, requestedCategory, requestedMaterial])
+
+  const selectCategory = (category) => {
+    const nextSearchParams = new URLSearchParams(searchParams)
+
+    if (category === 'all') nextSearchParams.delete('category')
+    else nextSearchParams.set('category', category)
+    nextSearchParams.delete('wood')
+
+    setActiveCategory(category)
+    setActiveMaterial('all')
+    setSearchParams(nextSearchParams, { replace: true })
+  }
+
+  const selectMaterial = (material) => {
+    const nextSearchParams = new URLSearchParams(searchParams)
+
+    if (material === 'all') nextSearchParams.delete('wood')
+    else {
+      nextSearchParams.set('wood', material)
+      nextSearchParams.set('category', woodcraftCategory)
+    }
+
+    if (material !== 'all') setActiveCategory(woodcraftCategory)
+    setActiveMaterial(material)
+    setSearchParams(nextSearchParams, { replace: true })
+  }
 
   const visibleProducts = useMemo(() => {
     const activeFilter = materialFilters.find((material) => material.value === activeMaterial)
     const filteredProducts = shopProducts.filter((product) => (
-      (!activeFilter || activeFilter.pattern.test(product.name))
+      (activeCategory === 'all' || product.category === activeCategory)
+      && (!activeFilter || activeFilter.pattern.test(product.name))
       && (!inStockOnly || product.inventoryCount > 0)
     ))
 
@@ -57,7 +127,7 @@ export default function Shop() {
     }
 
     return filteredProducts
-  }, [activeMaterial, inStockOnly, shopProducts, sortBy])
+  }, [activeCategory, activeMaterial, inStockOnly, shopProducts, sortBy])
 
   const heroProduct = useMemo(
     () => shopProducts.find((product) => product.image && /board|\bbd\b/i.test(product.name))
@@ -161,8 +231,8 @@ export default function Shop() {
             </div>
             <div className="shop__intro-aside">
               <p className="section-copy">
-                Shop serving boards, kitchen tools, and one-of-a-kind goods designed
-                to be used, shared, and kept close.
+                Shop woodcraft, crochet and wearables, bath goods, and one-of-a-kind
+                pieces designed to be used, shared, and kept close.
               </p>
               <p className="shop-sync" role="status">
                 <span aria-hidden="true" />
@@ -192,29 +262,49 @@ export default function Shop() {
             <>
               <div className="collection-controls">
                 <div className="collection-controls__main">
-                  <div>
-                    <p className="collection-controls__label">Shop by wood</p>
-                    <div className="shop-toolbar" aria-label="Filter products by wood">
-                      <button
-                        type="button"
-                        className={activeMaterial === 'all' ? 'shop-filter shop-filter--active' : 'shop-filter'}
-                        aria-pressed={activeMaterial === 'all'}
-                        onClick={() => setActiveMaterial('all')}
-                      >
-                        All pieces <span>{shopProducts.length}</span>
-                      </button>
-                      {availableMaterials.map((material) => (
-                        <button
-                          type="button"
-                          key={material.value}
-                          className={activeMaterial === material.value ? 'shop-filter shop-filter--active' : 'shop-filter'}
-                          aria-pressed={activeMaterial === material.value}
-                          onClick={() => setActiveMaterial(material.value)}
-                        >
-                          {material.label} <span>{material.count}</span>
-                        </button>
-                      ))}
+                  <div className="collection-controls__filters">
+                    <div>
+                      <p className="collection-controls__label">Shop by category</p>
+                      <div className="shop-toolbar" aria-label="Filter products by category">
+                        {availableCategories.map((category) => (
+                          <button
+                            type="button"
+                            key={category.value}
+                            className={activeCategory === category.value ? 'shop-filter shop-filter--active' : 'shop-filter'}
+                            aria-pressed={activeCategory === category.value}
+                            onClick={() => selectCategory(category.value)}
+                          >
+                            {category.label} <span>{category.count}</span>
+                          </button>
+                        ))}
+                      </div>
                     </div>
+                    {activeCategory === woodcraftCategory ? (
+                      <div>
+                        <p className="collection-controls__label">Shop woodcraft by wood</p>
+                        <div className="shop-toolbar" aria-label="Filter woodcraft products by wood">
+                          <button
+                            type="button"
+                            className={activeMaterial === 'all' ? 'shop-filter shop-filter--active' : 'shop-filter'}
+                            aria-pressed={activeMaterial === 'all'}
+                            onClick={() => selectMaterial('all')}
+                          >
+                            All woods <span>{woodcraftProducts.length}</span>
+                          </button>
+                          {availableMaterials.map((material) => (
+                            <button
+                              type="button"
+                              key={material.value}
+                              className={activeMaterial === material.value ? 'shop-filter shop-filter--active' : 'shop-filter'}
+                              aria-pressed={activeMaterial === material.value}
+                              onClick={() => selectMaterial(material.value)}
+                            >
+                              {material.label} <span>{material.count}</span>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    ) : null}
                   </div>
                   <label className="shop-sort">
                     <span>Sort by</span>
@@ -322,7 +412,7 @@ export default function Shop() {
                     type="button"
                     className="btn btn--primary"
                     onClick={() => {
-                      setActiveMaterial('all')
+                      selectCategory('all')
                       setInStockOnly(false)
                     }}
                   >
@@ -348,6 +438,28 @@ export default function Shop() {
               <li><span>03</span><strong>Finish</strong><p>Each object is prepared for daily use, gifting, and years of stories.</p></li>
             </ol>
           </div>
+
+          <section className="shop-guides" id="woodworking-guides" aria-labelledby="shop-guides-heading">
+            <div className="shop-guides__intro">
+              <p className="section-label">From the Workshop</p>
+              <h2 id="shop-guides-heading">Choose well. Care for it better.</h2>
+              <p>Practical guidance for finding the right board and keeping a handcrafted piece in daily use.</p>
+            </div>
+            <div className="shop-guides__grid">
+              <article>
+                <span>Care Guide</span>
+                <h3>How to care for and oil a wooden charcuterie board</h3>
+                <p>Learn the simple cleaning, drying, conditioning, and storage routine that helps wood age well.</p>
+                <Link to="/how-to-care-for-a-wooden-charcuterie-board/">Read the care guide <span aria-hidden="true">→</span></Link>
+              </article>
+              <article>
+                <span>Wood Guide</span>
+                <h3>Wormy walnut vs. red oak vs. maple</h3>
+                <p>Compare grain, working hardness, maintenance, and best uses before choosing a board.</p>
+                <Link to="/wormy-walnut-vs-red-oak-vs-maple-cutting-boards/">Compare the woods <span aria-hidden="true">→</span></Link>
+              </article>
+            </div>
+          </section>
 
           <div className="shop__story">
             <div>

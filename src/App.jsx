@@ -17,6 +17,9 @@ import ExploreLeeCounty from './pages/ExploreLeeCounty.jsx'
 import LeeCountyGuide from './pages/LeeCountyGuide.jsx'
 import CumberlandGapGuide from './pages/CumberlandGapGuide.jsx'
 import SouthwestVirginiaRoadTripGuide from './pages/SouthwestVirginiaRoadTripGuide.jsx'
+import DiscoverLeeVA from './pages/DiscoverLeeVA.jsx'
+import WoodBoardCareGuide from './pages/WoodBoardCareGuide.jsx'
+import CuttingBoardWoodGuide from './pages/CuttingBoardWoodGuide.jsx'
 import Privacy from './pages/Privacy.jsx'
 import Terms from './pages/Terms.jsx'
 import Cart from './pages/Cart.jsx'
@@ -50,6 +53,9 @@ export default function App() {
               <Route path="/lee-county-virginia-guide" element={<LeeCountyGuide />} />
               <Route path="/cumberland-gap-national-historical-park-guide" element={<CumberlandGapGuide />} />
               <Route path="/southwest-virginia-road-trip-guide" element={<SouthwestVirginiaRoadTripGuide />} />
+              <Route path="/discover-lee-va" element={<DiscoverLeeVA />} />
+              <Route path="/how-to-care-for-a-wooden-charcuterie-board" element={<WoodBoardCareGuide />} />
+              <Route path="/wormy-walnut-vs-red-oak-vs-maple-cutting-boards" element={<CuttingBoardWoodGuide />} />
               <Route path="/privacy-policy" element={<Privacy />} />
               <Route path="/terms" element={<Terms />} />
               <Route path="*" element={<NotFound />} />

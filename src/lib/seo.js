@@ -58,6 +58,27 @@ export const seoPages = [
     index: true,
   },
   {
+    path: '/discover-lee-va',
+    label: 'Discover Lee VA',
+    title: 'Discover Lee VA | Southwest Virginia Travel Guide',
+    description: 'Meet Discover Lee VA, a locally built portal for Lee County businesses, events, Appalachian history, outdoor guides, and Southwest Virginia travel.',
+    index: true,
+  },
+  {
+    path: '/how-to-care-for-a-wooden-charcuterie-board',
+    label: 'Wooden Charcuterie Board Care Guide',
+    title: 'How to Oil a Wooden Charcuterie Board | LoveLeeVa',
+    description: 'Learn how to clean, dry, oil, store, and protect a handcrafted wooden charcuterie board with this practical care guide from LoveLeeVa.',
+    index: true,
+  },
+  {
+    path: '/wormy-walnut-vs-red-oak-vs-maple-cutting-boards',
+    label: 'Walnut vs Oak vs Maple Cutting Boards',
+    title: 'Walnut vs Oak vs Maple Cutting Boards | LoveLeeVa',
+    description: 'Compare wormy walnut, red oak, and maple cutting boards by grain, durability, knife feel, maintenance, and best use before you choose.',
+    index: true,
+  },
+  {
     path: '/shop',
     label: 'Shop',
     title: 'Handmade Goods & Local Products in Virginia | LoveLeeVa',

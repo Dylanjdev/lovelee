@@ -56,6 +56,7 @@ const page = {
     'That value grows when tourism reaches beyond a single attraction. Staying nearby, eating locally, attending an event, buying from a maker, and sharing a specific business all help keep the benefits of travel close to the county. LoveLeeVa is building the local connections that make a Lee County visit easier to plan and harder to forget.',
   ],
   featureLinks: [
+    { to: '/discover-lee-va/', label: 'Meet Discover Lee VA' },
     { to: '/directory/', label: 'Browse local businesses' },
     { to: '/calendar/', label: 'Find community events' },
     { to: '/lee-county-virginia-guide/', label: 'Read the Lee County guide' },
