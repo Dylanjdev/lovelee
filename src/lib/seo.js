@@ -1,4 +1,6 @@
 export const siteOrigin = 'https://loveleeva.com'
+export const siteName = 'LoveLeeVa'
+export const defaultSocialImage = `${siteOrigin}/OG.png`
 
 export const seoPages = [
   {
@@ -7,6 +9,7 @@ export const seoPages = [
     title: 'LoveLeeVa | Local Goods & Rural Development in Virginia',
     description: 'LoveLeeVa connects local goods, rural development, workforce pathways, and Appalachian discovery in Lee County, Virginia.',
     index: true,
+    lastModified: '2026-08-05',
   },
   {
     path: '/about',
@@ -14,6 +17,7 @@ export const seoPages = [
     title: 'About LoveLeeVa | Community Development in Lee County',
     description: 'Meet LoveLeeVa and our local-first approach to goods, talent, infrastructure, tourism, and community development in Lee County, Virginia.',
     index: true,
+    lastModified: '2026-08-05',
   },
   {
     path: '/rural-development',
@@ -21,6 +25,7 @@ export const seoPages = [
     title: 'Sustainable Rural Development in Virginia | LoveLeeVa',
     description: 'Explore sustainable rural development through infrastructure, workforce development, local products, tourism, and community-led growth in Virginia.',
     index: true,
+    lastModified: '2026-08-05',
   },
   {
     path: '/workforce-development',
@@ -28,13 +33,15 @@ export const seoPages = [
     title: 'Workforce Development & Technical Mentorship | LoveLeeVa',
     description: 'Explore technical mentorship, vocational education, and hands-on workforce development pathways for Lee County and rural Virginia.',
     index: true,
+    lastModified: '2026-08-05',
   },
   {
     path: '/explore-lee-county',
     label: 'Tourism in Lee County',
     title: 'U.S. Travel Guide to Lee County, Virginia | LoveLeeVa',
-    description: 'Plan a U.S. road trip or getaway to Lee County, Virginia with Appalachian history, mountain scenery, local businesses, community events, and authentic Southwest Virginia experiences.',
+    description: 'Plan a Lee County, Virginia road trip with Appalachian history, mountain scenery, local businesses, events, and authentic Southwest Virginia stops.',
     index: true,
+    lastModified: '2026-11-02',
   },
   {
     path: '/lee-county-virginia-guide',
@@ -42,6 +49,10 @@ export const seoPages = [
     title: 'Lee County, Virginia Guide: Things to Do | LoveLeeVa',
     description: 'Plan a Lee County, Virginia day with outdoor attractions, Appalachian history, local businesses, events, and practical travel tips from LoveLeeVa.',
     index: true,
+    type: 'article',
+    publishedTime: '2026-08-05',
+    modifiedTime: '2026-09-30',
+    lastModified: '2026-09-30',
   },
   {
     path: '/cumberland-gap-national-historical-park-guide',
@@ -49,6 +60,10 @@ export const seoPages = [
     title: 'Cumberland Gap National Historical Park Guide | LoveLeeVa',
     description: 'Plan a Cumberland Gap visit with scenic overlooks, hiking trails, historic sites, travel tips, and local stops in Lee County, Virginia.',
     index: true,
+    type: 'article',
+    publishedTime: '2026-08-27',
+    modifiedTime: '2026-09-30',
+    lastModified: '2026-09-30',
   },
   {
     path: '/southwest-virginia-road-trip-guide',
@@ -56,6 +71,10 @@ export const seoPages = [
     title: 'Southwest Virginia Road Trip Guide | LoveLeeVa',
     description: 'Plan a two-day Southwest Virginia road trip through Lee County with stops at Wilderness Road, Cumberland Gap, Jonesville, and Pennington Gap.',
     index: true,
+    type: 'article',
+    publishedTime: '2026-09-30',
+    modifiedTime: '2026-09-30',
+    lastModified: '2026-09-30',
   },
   {
     path: '/discover-lee-va',
@@ -63,6 +82,10 @@ export const seoPages = [
     title: 'Discover Lee VA | Southwest Virginia Travel Guide',
     description: 'Meet Discover Lee VA, a locally built portal for Lee County businesses, events, Appalachian history, outdoor guides, and Southwest Virginia travel.',
     index: true,
+    type: 'article',
+    publishedTime: '2026-11-02',
+    modifiedTime: '2026-11-02',
+    lastModified: '2026-11-02',
   },
   {
     path: '/how-to-care-for-a-wooden-charcuterie-board',
@@ -70,6 +93,10 @@ export const seoPages = [
     title: 'How to Oil a Wooden Charcuterie Board | LoveLeeVa',
     description: 'Learn how to clean, dry, oil, store, and protect a handcrafted wooden charcuterie board with this practical care guide from LoveLeeVa.',
     index: true,
+    type: 'article',
+    publishedTime: '2026-11-02',
+    modifiedTime: '2026-11-02',
+    lastModified: '2026-11-02',
   },
   {
     path: '/wormy-walnut-vs-red-oak-vs-maple-cutting-boards',
@@ -77,6 +104,10 @@ export const seoPages = [
     title: 'Walnut vs Oak vs Maple Cutting Boards | LoveLeeVa',
     description: 'Compare wormy walnut, red oak, and maple cutting boards by grain, durability, knife feel, maintenance, and best use before you choose.',
     index: true,
+    type: 'article',
+    publishedTime: '2026-11-02',
+    modifiedTime: '2026-11-02',
+    lastModified: '2026-11-02',
   },
   {
     path: '/shop',
@@ -84,6 +115,14 @@ export const seoPages = [
     title: 'Handmade Goods & Local Products in Virginia | LoveLeeVa',
     description: 'Shop handmade goods, homesteading products, woodworking, fiber arts, and local products rooted in Jonesville and rural Virginia.',
     index: true,
+    lastModified: '2026-11-02',
+  },
+  {
+    path: '/consign',
+    label: 'Consign With LoveLeeVa',
+    title: 'Consignment Preview — Work in Progress | LoveLeeVa',
+    description: 'Preview LoveLeeVa’s work-in-progress consignment concept. The draft form does not submit an application, and program details may change.',
+    index: false,
   },
   {
     path: '/directory',
@@ -91,6 +130,7 @@ export const seoPages = [
     title: 'Local Businesses in Lee County, Virginia | LoveLeeVa',
     description: 'Discover Lee County shops, restaurants, lodging, services, and local products while supporting the rural Virginia local economy.',
     index: true,
+    lastModified: '2026-08-05',
   },
   {
     path: '/calendar',
@@ -99,6 +139,7 @@ export const seoPages = [
     description: 'Find Lee County festivals, live music, family activities, meetings, and Appalachian events for residents and rural Virginia visitors.',
     index: true,
     hydrate: false,
+    lastModified: '2026-09-30',
   },
   {
     path: '/customized',
@@ -106,6 +147,7 @@ export const seoPages = [
     title: 'Custom Woodworking and Engraving | LoveLeeVa',
     description: 'Request custom engraving, sizing, gift sets, and one-of-a-kind handcrafted work from LoveLeeVa in Jonesville, Virginia.',
     index: true,
+    lastModified: '2026-08-05',
   },
   {
     path: '/contact',
@@ -113,6 +155,7 @@ export const seoPages = [
     title: 'Contact LoveLeeVa in Jonesville, Virginia',
     description: 'Contact LoveLeeVa in Jonesville, Virginia about local goods, custom work, collaborations, and community ideas.',
     index: true,
+    lastModified: '2026-08-05',
   },
   {
     path: '/privacy-policy',
@@ -120,6 +163,7 @@ export const seoPages = [
     title: 'Privacy Policy | LoveLeeVa',
     description: 'Read the LoveLeeVa Privacy Policy.',
     index: true,
+    lastModified: '2026-08-05',
   },
   {
     path: '/terms',
@@ -127,6 +171,7 @@ export const seoPages = [
     title: 'Terms of Service | LoveLeeVa',
     description: 'Read the LoveLeeVa Terms of Service.',
     index: true,
+    lastModified: '2026-08-11',
   },
   {
     path: '/cart',
@@ -144,11 +189,14 @@ export const seoPages = [
   },
 ]
 
-const notFoundSeo = {
+export const notFoundSeo = {
+  path: '/404',
   label: 'Page Not Found',
   title: 'Page Not Found | LoveLeeVa',
   description: 'The requested LoveLeeVa page could not be found.',
   index: false,
+  follow: false,
+  canonical: false,
 }
 
 export function normalizeRoutePath(pathname) {
@@ -158,6 +206,10 @@ export function normalizeRoutePath(pathname) {
 export function getSeoForPath(pathname) {
   const path = normalizeRoutePath(pathname)
   return seoPages.find((page) => page.path === path) ?? { ...notFoundSeo, path }
+}
+
+export function robotsContentForPage(page) {
+  return `${page.index ? 'index' : 'noindex'}, ${page.follow === false ? 'nofollow' : 'follow'}`
 }
 
 export function canonicalUrlForPath(pathname) {

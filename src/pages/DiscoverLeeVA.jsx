@@ -57,12 +57,24 @@ export default function DiscoverLeeVA() {
     '@type': 'Article',
     headline: 'Discover Lee VA: Exploring Southwest Virginia’s Hidden Appalachian Gem',
     description: 'The story behind Discover Lee VA, a locally built digital portal for Lee County travel, businesses, events, outdoor guides, and Appalachian heritage.',
+    datePublished: '2026-11-02',
+    dateModified: '2026-11-02',
     mainEntityOfPage: pageUrl,
+    image: `${siteOrigin}/OG.png`,
     author: [
       { '@type': 'Organization', name: 'LoveLeeVa', url: siteOrigin },
       { '@type': 'Organization', name: 'Smith Digitals LLC', url: 'https://smithdigitals.com/' },
     ],
-    publisher: { '@type': 'Organization', name: 'LoveLeeVa', url: siteOrigin },
+    publisher: {
+      '@type': 'Organization',
+      '@id': `${siteOrigin}/#organization`,
+      name: 'LoveLeeVa',
+      url: siteOrigin,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${siteOrigin}/android-chrome-512x512.png`,
+      },
+    },
     about: {
       '@type': 'Place',
       name: 'Lee County, Virginia',

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import scraper1 from '../assets/scraper1.PNG'
 import scraper2 from '../assets/scraper2.PNG'
@@ -6,7 +6,6 @@ import scraper3 from '../assets/scraper3.JPEG'
 import scraper4 from '../assets/scraper4.PNG'
 import scraper5 from '../assets/scraper5.PNG'
 import ProductVisual from '../components/ProductVisual.jsx'
-import StripePaymentForm from '../components/StripePaymentForm.jsx'
 import { useCart } from '../lib/cartContext.js'
 import { useCatalog } from '../lib/catalogContext.js'
 import {
@@ -16,6 +15,8 @@ import {
   rememberPendingCheckoutPayment,
 } from '../lib/checkoutCompletion.js'
 import { formatMoney, isRandomizedScraperProduct } from '../lib/products.js'
+
+const StripePaymentForm = lazy(() => import('../components/StripePaymentForm.jsx'))
 
 const customerSafeErrorCodes = new Set([
   'invalid_address',
@@ -745,10 +746,18 @@ export default function Checkout() {
                 </div>
               </div>
               {pricingTest.result?.payment ? (
-                <StripePaymentForm
-                  payment={pricingTest.result.payment}
-                  onPaymentPending={handlePaymentPending}
-                />
+                <Suspense
+                  fallback={(
+                    <p className="checkout-form__status" role="status">
+                      Loading secure payment…
+                    </p>
+                  )}
+                >
+                  <StripePaymentForm
+                    payment={pricingTest.result.payment}
+                    onPaymentPending={handlePaymentPending}
+                  />
+                </Suspense>
               ) : null}
             </fieldset>
             <p className="form-privacy-note">

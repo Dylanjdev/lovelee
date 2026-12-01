@@ -48,8 +48,11 @@ export default function ProductGuidePage({ guide }) {
     '@type': 'Article',
     headline: guide.headline,
     description: guide.lede,
+    datePublished: guide.datePublished,
+    dateModified: guide.dateModified,
     mainEntityOfPage: pageUrl,
     inLanguage: 'en-US',
+    image: `${siteOrigin}/OG.png`,
     author: {
       '@type': 'Organization',
       name: 'LoveLeeVa',
@@ -57,8 +60,13 @@ export default function ProductGuidePage({ guide }) {
     },
     publisher: {
       '@type': 'Organization',
+      '@id': `${siteOrigin}/#organization`,
       name: 'LoveLeeVa',
       url: `${siteOrigin}/`,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${siteOrigin}/android-chrome-512x512.png`,
+      },
     },
   }
   const breadcrumbData = {

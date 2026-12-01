@@ -1,34 +1,72 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
-import { canonicalUrlForPath, getSeoForPath } from '../lib/seo.js'
+import {
+  canonicalUrlForPath,
+  getSeoForPath,
+  robotsContentForPage,
+} from '../lib/seo.js'
+
+function syncMeta(selector, attribute, value, content) {
+  let element = document.querySelector(selector)
+
+  if (!content) {
+    element?.remove()
+    return
+  }
+
+  if (!element) {
+    element = document.createElement('meta')
+    element.setAttribute(attribute, value)
+    document.head.appendChild(element)
+  }
+
+  element.setAttribute('content', content)
+}
 
 export default function ScrollToTop() {
   const { pathname, hash } = useLocation()
   const isFirstRender = useRef(true)
-  const pageSeo = getSeoForPath(pathname)
+  const pageSeo = useMemo(() => getSeoForPath(pathname), [pathname])
 
   useEffect(() => {
-    const canonicalUrl = canonicalUrlForPath(pageSeo.path)
+    const canonicalUrl = pageSeo.canonical === false
+      ? null
+      : canonicalUrlForPath(pageSeo.path)
     const setMetaContent = (selector, content) => {
       document.querySelector(selector)?.setAttribute('content', content)
     }
 
     document.title = pageSeo.title
     setMetaContent('meta[name="description"]', pageSeo.description)
-    setMetaContent('meta[name="robots"]', pageSeo.index ? 'index, follow' : 'noindex, follow')
+    setMetaContent('meta[name="robots"]', robotsContentForPage(pageSeo))
+    setMetaContent('meta[property="og:type"]', pageSeo.type || 'website')
     setMetaContent('meta[property="og:title"]', pageSeo.title)
     setMetaContent('meta[property="og:description"]', pageSeo.description)
-    setMetaContent('meta[property="og:url"]', canonicalUrl)
     setMetaContent('meta[name="twitter:title"]', pageSeo.title)
     setMetaContent('meta[name="twitter:description"]', pageSeo.description)
+    syncMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl)
+    syncMeta(
+      'meta[property="article:published_time"]',
+      'property',
+      'article:published_time',
+      pageSeo.type === 'article' ? pageSeo.publishedTime : null,
+    )
+    syncMeta(
+      'meta[property="article:modified_time"]',
+      'property',
+      'article:modified_time',
+      pageSeo.type === 'article' ? pageSeo.modifiedTime : null,
+    )
 
     let canonicalLink = document.querySelector('link[rel="canonical"]')
-    if (!canonicalLink) {
+    if (!canonicalUrl) {
+      canonicalLink?.remove()
+    } else if (!canonicalLink) {
       canonicalLink = document.createElement('link')
       canonicalLink.setAttribute('rel', 'canonical')
       document.head.appendChild(canonicalLink)
     }
-    canonicalLink.setAttribute('href', canonicalUrl)
+    canonicalLink?.setAttribute('href', canonicalUrl)
 
     window.history.scrollRestoration = 'manual'
     const scrollFrame = window.requestAnimationFrame(() => {
@@ -52,7 +90,7 @@ export default function ScrollToTop() {
       window.cancelAnimationFrame(scrollFrame)
       window.cancelAnimationFrame(focusFrame)
     }
-  }, [hash, pageSeo])
+  }, [hash, pathname, pageSeo])
 
   return (
     <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">

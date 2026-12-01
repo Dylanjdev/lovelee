@@ -140,8 +140,9 @@ export default function LeeCountyGuide() {
     headline: 'A Local Guide to Lee County, Virginia',
     description: 'A practical guide to Lee County, Virginia attractions, outdoor recreation, towns, local businesses, events, and day-trip ideas.',
     datePublished: '2026-08-05',
-    dateModified: '2026-08-05',
+    dateModified: '2026-09-30',
     mainEntityOfPage: pageUrl,
+    image: `${siteOrigin}/OG.png`,
     author: {
       '@type': 'Organization',
       name: 'LoveLeeVa',
@@ -149,6 +150,7 @@ export default function LeeCountyGuide() {
     },
     publisher: {
       '@type': 'Organization',
+      '@id': `${siteOrigin}/#organization`,
       name: 'LoveLeeVa',
       url: siteOrigin,
       logo: {

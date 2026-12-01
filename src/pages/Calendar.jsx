@@ -247,7 +247,7 @@ function EventDetails({ event, onClose }) {
         {event.description && <p className="event-modal__description">{event.description}</p>}
         {event.website_url && (
           <a className="btn btn--primary" href={event.website_url} target="_blank" rel="noreferrer">
-            Event website <span aria-hidden="true">↗</span>
+            Event website
           </a>
         )}
       </article>
@@ -275,8 +275,46 @@ function UpcomingEvent({ event, onSelect }) {
           minute: '2-digit',
         }).format(start)}</span>
       </span>
-      <span className="upcoming-event__arrow" aria-hidden="true">→</span>
     </button>
+  )
+}
+
+function DayEvents({ date, events, onSelect, onClose }) {
+  const closeButtonRef = useRef(null)
+  const dayLabel = new Intl.DateTimeFormat('en-US', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+  }).format(date)
+
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    closeButtonRef.current?.focus()
+
+    const handleKeyDown = (keyEvent) => {
+      if (keyEvent.key === 'Escape') onClose()
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [onClose])
+
+  return (
+    <div className="event-modal" role="dialog" aria-modal="true" aria-labelledby="day-events-title" onMouseDown={onClose}>
+      <article className="event-modal__card day-events" onMouseDown={(mouseEvent) => mouseEvent.stopPropagation()}>
+        <button ref={closeButtonRef} className="event-modal__close" type="button" aria-label="Close daily events" onClick={onClose}>×</button>
+        <p className="event-modal__category">Events for</p>
+        <h2 id="day-events-title">{dayLabel}</h2>
+        <p className="day-events__count">{events.length} event{events.length === 1 ? '' : 's'}</p>
+        <div className="day-events__list">
+          {events.map((event) => <UpcomingEvent event={event} key={event.id} onSelect={onSelect} />)}
+        </div>
+      </article>
+    </div>
   )
 }
 
@@ -359,6 +397,7 @@ export default function Calendar() {
   const [requestId, setRequestId] = useState(0)
   const [category, setCategory] = useState('All')
   const [selectedEvent, setSelectedEvent] = useState(null)
+  const [selectedDay, setSelectedDay] = useState(null)
   const [allDay, setAllDay] = useState(false)
   const [submissionMode, setSubmissionMode] = useState('single')
   const [csvEvents, setCsvEvents] = useState([])
@@ -367,6 +406,7 @@ export default function Calendar() {
   const [submitStatus, setSubmitStatus] = useState('idle')
   const [submitMessage, setSubmitMessage] = useState('')
   const [subscriptionOpen, setSubscriptionOpen] = useState(false)
+  const [monthEventsOpen, setMonthEventsOpen] = useState(false)
 
   useEffect(() => {
     if (!subscriptionOpen) return undefined
@@ -690,14 +730,39 @@ export default function Calendar() {
                               {event.title}
                             </button>
                           ))}
-                          {dayEvents.length > 3 && <span className="calendar-day__more">+{dayEvents.length - 3} more</span>}
+                          {dayEvents.length > 3 && (
+                            <button
+                              className="calendar-day__more"
+                              type="button"
+                              aria-label={`View all ${dayEvents.length} events on ${day.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}`}
+                              onClick={() => setSelectedDay({ date: day, events: dayEvents })}
+                            >
+                              +{dayEvents.length - 3} more
+                            </button>
+                          )}
+                          {dayEvents.length > 0 && (
+                            <button
+                              className="calendar-day__mobile-events"
+                              type="button"
+                              aria-label={`View ${dayEvents.length} event${dayEvents.length === 1 ? '' : 's'} on ${day.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}`}
+                              onClick={() => {
+                                if (dayEvents.length === 1) {
+                                  setSelectedEvent(dayEvents[0])
+                                } else {
+                                  setSelectedDay({ date: day, events: dayEvents })
+                                }
+                              }}
+                            >
+                              {dayEvents.length} evt
+                            </button>
+                          )}
                         </div>
                       </div>
                     )
                   })}
                 </div>
               </div>
-              <p className="calendar-board__mobile-hint">Colored dots mark event dates. Full event details are listed below the calendar.</p>
+              <p className="calendar-board__mobile-hint">Tap an event count to see everything happening that day. Full event details are also listed below the calendar.</p>
 
               {loadStatus === 'loading' && <div className="calendar-board__loading" role="status"><span className="directory-status__spinner" aria-hidden="true" />Loading events…</div>}
               {loadStatus === 'error' && (
@@ -709,11 +774,30 @@ export default function Calendar() {
             </div>
 
             <aside className="upcoming-panel" aria-labelledby="events-this-month-title">
-              <p className="section-label">This Month</p>
-              <h2 id="events-this-month-title">On the calendar</h2>
+              <div className="upcoming-panel__heading">
+                <div>
+                  <p className="section-label">This Month</p>
+                  <h2 id="events-this-month-title">On the calendar</h2>
+                </div>
+                <button
+                  className="upcoming-panel__toggle"
+                  type="button"
+                  aria-expanded={monthEventsOpen}
+                  aria-controls={visibleMonthEvents.length > 0 ? 'events-this-month-list' : undefined}
+                  disabled={loadStatus !== 'success' || visibleMonthEvents.length === 0}
+                  onClick={() => setMonthEventsOpen((open) => !open)}
+                >
+                  <span>
+                    {loadStatus === 'loading'
+                      ? 'Loading…'
+                      : `${visibleMonthEvents.length} event${visibleMonthEvents.length === 1 ? '' : 's'}`}
+                  </span>
+                  <span className="upcoming-panel__chevron" aria-hidden="true" />
+                </button>
+              </div>
               {loadStatus === 'success' && visibleMonthEvents.length > 0 ? (
-                <div className="upcoming-panel__list">
-                  {visibleMonthEvents.slice(0, 8).map((event) => <UpcomingEvent event={event} key={event.id} onSelect={setSelectedEvent} />)}
+                <div className="upcoming-panel__list" id="events-this-month-list" hidden={!monthEventsOpen}>
+                  {visibleMonthEvents.map((event) => <UpcomingEvent event={event} key={event.id} onSelect={setSelectedEvent} />)}
                 </div>
               ) : loadStatus === 'success' ? (
                 <div className="upcoming-panel__empty">
@@ -948,6 +1032,17 @@ export default function Calendar() {
         </div>
       </section>
 
+      {selectedDay && (
+        <DayEvents
+          date={selectedDay.date}
+          events={selectedDay.events}
+          onClose={() => setSelectedDay(null)}
+          onSelect={(event) => {
+            setSelectedDay(null)
+            setSelectedEvent(event)
+          }}
+        />
+      )}
       {selectedEvent && <EventDetails event={selectedEvent} onClose={() => setSelectedEvent(null)} />}
     </>
   )

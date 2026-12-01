@@ -11,6 +11,9 @@ import {
   verifyCheckoutPaymentIntent,
 } from '../server/stripeCheckout.js'
 
+const canonicalHostname = 'loveleeva.com'
+const canonicalOrigin = `https://${canonicalHostname}`
+
 const ODOO_PRODUCT_FIELDS = [
   'id',
   'display_name',
@@ -27,6 +30,7 @@ function jsonResponse(body, init = {}) {
   const headers = new Headers(init.headers)
   headers.set('Content-Type', 'application/json; charset=utf-8')
   headers.set('Cache-Control', 'no-store')
+  headers.set('X-Robots-Tag', 'noindex')
 
   return new Response(JSON.stringify(body), {
     ...init,
@@ -415,6 +419,14 @@ async function handleApiRequest(request, env, url) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
+
+    if (
+      url.hostname === `www.${canonicalHostname}`
+      || (url.hostname === canonicalHostname && url.protocol !== 'https:')
+    ) {
+      const canonicalUrl = new URL(`${url.pathname}${url.search}`, canonicalOrigin)
+      return Response.redirect(canonicalUrl.toString(), 308)
+    }
 
     if (url.pathname.startsWith('/api/')) {
       try {

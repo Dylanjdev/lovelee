@@ -91,6 +91,7 @@ export default function Nav() {
             <li><NavLink to="/" end onClick={() => setIsMenuOpen(false)} className={({ isActive }) => isActive ? 'nav__link nav__link--active' : 'nav__link'}>Home</NavLink></li>
             <li><NavLink to="/about/" onClick={() => setIsMenuOpen(false)} className={({ isActive }) => isActive ? 'nav__link nav__link--active' : 'nav__link'}>About Us</NavLink></li>
             <li><NavLink to="/shop/" onClick={() => setIsMenuOpen(false)} className={({ isActive }) => isActive ? 'nav__link nav__link--active' : 'nav__link'}>Shop</NavLink></li>
+            <li><NavLink to="/consign/" onClick={() => setIsMenuOpen(false)} className={({ isActive }) => isActive ? 'nav__link nav__link--active' : 'nav__link'}>Consign</NavLink></li>
             <li><NavLink to="/directory/" onClick={() => setIsMenuOpen(false)} className={({ isActive }) => isActive ? 'nav__link nav__link--active' : 'nav__link'}>Directory</NavLink></li>
             <li className={`nav__dropdown${isGuideOpen ? ' nav__dropdown--open' : ''}`}>
               <button

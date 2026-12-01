@@ -6,6 +6,8 @@ const guide = {
   eyebrow: 'Educational Guide / Product Care',
   headline: 'How to Care for and Oil a Handcrafted Wooden Charcuterie Board',
   lede: 'A simple cleaning, drying, and conditioning routine helps a wooden serving board keep its color, smooth feel, and natural character through years of use.',
+  datePublished: '2026-11-02',
+  dateModified: '2026-11-02',
   introLabel: 'Protect the Piece You Use',
   introHeading: 'Good board care is simple, gentle, and consistent.',
   intro: [

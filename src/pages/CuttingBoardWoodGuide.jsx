@@ -6,6 +6,8 @@ const guide = {
   eyebrow: 'Wood Guide / Shop by Material',
   headline: 'Wormy Walnut vs. Red Oak vs. Maple: Choosing the Right Wood for Cutting Boards',
   lede: 'Compare grain, working hardness, maintenance, and visual character to choose a handcrafted board that fits the way you prep, serve, and live.',
+  datePublished: '2026-11-02',
+  dateModified: '2026-11-02',
   introLabel: 'Start with How You Will Use It',
   introHeading: 'The best board wood is a balance, not a single score.',
   intro: [

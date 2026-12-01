@@ -6,6 +6,15 @@ const page = {
   eyebrow: 'Mountains, History & Local Stops',
   headline: 'A Southwest Virginia Road Trip Through Lee County',
   lede: 'Follow the Wilderness Road toward Virginia’s western edge for mountain views, living history, small-town stops, and a closer look at the communities around Cumberland Gap.',
+  article: {
+    datePublished: '2026-09-30',
+    dateModified: '2026-09-30',
+    about: {
+      '@type': 'Place',
+      name: 'Lee County, Virginia',
+      containedInPlace: { '@type': 'State', name: 'Virginia' },
+    },
+  },
   introLabel: 'Start at Virginia’s Western Edge',
   introHeading: 'A two-day route with room to wander.',
   intro: [

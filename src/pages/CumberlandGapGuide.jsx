@@ -150,8 +150,9 @@ export default function CumberlandGapGuide() {
     headline: 'The Ultimate Visitor’s Guide to Cumberland Gap National Historical Park',
     description: 'Plan a Cumberland Gap visit with scenic overlooks, hiking trails, historic sites, travel tips, and local stops in Lee County, Virginia.',
     datePublished: '2026-08-27',
-    dateModified: '2026-08-27',
+    dateModified: '2026-09-30',
     mainEntityOfPage: pageUrl,
+    image: `${siteOrigin}/OG.png`,
     author: {
       '@type': 'Organization',
       name: 'LoveLeeVa',
@@ -159,6 +160,7 @@ export default function CumberlandGapGuide() {
     },
     publisher: {
       '@type': 'Organization',
+      '@id': `${siteOrigin}/#organization`,
       name: 'LoveLeeVa',
       url: siteOrigin,
       logo: {

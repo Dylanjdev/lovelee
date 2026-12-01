@@ -39,10 +39,39 @@ export default function FocusPage({ page }) {
       },
     })),
   }
+  const articleData = page.article ? {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: page.headline,
+    description: page.lede,
+    datePublished: page.article.datePublished,
+    dateModified: page.article.dateModified,
+    mainEntityOfPage: pageUrl,
+    inLanguage: 'en-US',
+    image: `${siteOrigin}/OG.png`,
+    author: {
+      '@type': 'Organization',
+      '@id': `${siteOrigin}/#organization`,
+      name: 'LoveLeeVa',
+      url: `${siteOrigin}/`,
+    },
+    publisher: {
+      '@type': 'Organization',
+      '@id': `${siteOrigin}/#organization`,
+      name: 'LoveLeeVa',
+      url: `${siteOrigin}/`,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${siteOrigin}/android-chrome-512x512.png`,
+      },
+    },
+    about: page.article.about,
+  } : null
 
   return (
     <>
       <StructuredData data={breadcrumbData} />
+      {articleData ? <StructuredData data={articleData} /> : null}
       <StructuredData data={faqData} />
 
       <section className={`page-hero page-hero--focus page-hero--${page.slug}`}>
