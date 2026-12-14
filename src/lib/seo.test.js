@@ -48,3 +48,15 @@ test('unknown routes are noindex, nofollow, and have no canonical', () => {
   assert.equal(page.canonical, false)
   assert.equal(robotsContentForPage(page), 'noindex, nofollow')
 })
+
+test('dynamic business profiles get canonical, noindex loading metadata', () => {
+  const page = getSeoForPath('/directory/business-123/sample-business/')
+
+  assert.equal(page.path, '/directory/business-123/sample-business')
+  assert.equal(page.canonical, true)
+  assert.equal(robotsContentForPage(page), 'noindex, follow')
+  assert.equal(
+    canonicalUrlForPath(page.path),
+    `${siteOrigin}/directory/business-123/sample-business/`,
+  )
+})
