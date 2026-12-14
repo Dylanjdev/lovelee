@@ -5,6 +5,7 @@ import Consign from './pages/Consign.jsx'
 import Contact from './pages/Contact.jsx'
 import Customized from './pages/Customized.jsx'
 import Directory from './pages/Directory.jsx'
+import BusinessProfile from './pages/BusinessProfile.jsx'
 import Calendar from './pages/Calendar.jsx'
 import RuralDevelopment from './pages/RuralDevelopment.jsx'
 import WorkforceDevelopment from './pages/WorkforceDevelopment.jsx'
@@ -13,6 +14,7 @@ import LeeCountyGuide from './pages/LeeCountyGuide.jsx'
 import CumberlandGapGuide from './pages/CumberlandGapGuide.jsx'
 import SouthwestVirginiaRoadTripGuide from './pages/SouthwestVirginiaRoadTripGuide.jsx'
 import DiscoverLeeVA from './pages/DiscoverLeeVA.jsx'
+import LoreLodge from './pages/LoreLodge.jsx'
 import WoodBoardCareGuide from './pages/WoodBoardCareGuide.jsx'
 import CuttingBoardWoodGuide from './pages/CuttingBoardWoodGuide.jsx'
 import Privacy from './pages/Privacy.jsx'
@@ -29,6 +31,7 @@ export default {
   Contact,
   Customized,
   Directory,
+  BusinessProfile,
   Calendar,
   RuralDevelopment,
   WorkforceDevelopment,
@@ -37,6 +40,7 @@ export default {
   CumberlandGapGuide,
   SouthwestVirginiaRoadTripGuide,
   DiscoverLeeVA,
+  LoreLodge,
   WoodBoardCareGuide,
   CuttingBoardWoodGuide,
   Privacy,

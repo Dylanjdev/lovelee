@@ -18,6 +18,7 @@ export default function AppRoutes({ pageComponents }) {
     Contact,
     Customized,
     Directory,
+    BusinessProfile,
     Calendar,
     RuralDevelopment,
     WorkforceDevelopment,
@@ -26,6 +27,7 @@ export default function AppRoutes({ pageComponents }) {
     CumberlandGapGuide,
     SouthwestVirginiaRoadTripGuide,
     DiscoverLeeVA,
+    LoreLodge,
     WoodBoardCareGuide,
     CuttingBoardWoodGuide,
     Privacy,
@@ -55,6 +57,8 @@ export default function AppRoutes({ pageComponents }) {
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/customized" element={<Customized />} />
                 <Route path="/directory" element={<Directory />} />
+                <Route path="/directory/_profile" element={<BusinessProfile />} />
+                <Route path="/directory/:businessId/:businessSlug" element={<BusinessProfile />} />
                 <Route path="/calendar" element={<Calendar />} />
                 <Route path="/rural-development" element={<RuralDevelopment />} />
                 <Route path="/workforce-development" element={<WorkforceDevelopment />} />
@@ -63,6 +67,7 @@ export default function AppRoutes({ pageComponents }) {
                 <Route path="/cumberland-gap-national-historical-park-guide" element={<CumberlandGapGuide />} />
                 <Route path="/southwest-virginia-road-trip-guide" element={<SouthwestVirginiaRoadTripGuide />} />
                 <Route path="/discover-lee-va" element={<DiscoverLeeVA />} />
+                <Route path="/lore-lodge" element={<LoreLodge />} />
                 <Route path="/how-to-care-for-a-wooden-charcuterie-board" element={<WoodBoardCareGuide />} />
                 <Route path="/wormy-walnut-vs-red-oak-vs-maple-cutting-boards" element={<CuttingBoardWoodGuide />} />
                 <Route path="/privacy-policy" element={<Privacy />} />

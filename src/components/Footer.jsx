@@ -54,6 +54,7 @@ export default function Footer() {
             <li><Link to="/cumberland-gap-national-historical-park-guide/">Cumberland Gap Guide</Link></li>
             <li><Link to="/southwest-virginia-road-trip-guide/">SWVA Road Trip Guide</Link></li>
             <li><Link to="/discover-lee-va/">Discover Lee VA</Link></li>
+            <li><Link to="/lore-lodge/">Lore Lodge</Link></li>
             <li><Link to="/how-to-care-for-a-wooden-charcuterie-board/">Wood Board Care</Link></li>
             <li><Link to="/wormy-walnut-vs-red-oak-vs-maple-cutting-boards/">Board Wood Guide</Link></li>
           </ul>

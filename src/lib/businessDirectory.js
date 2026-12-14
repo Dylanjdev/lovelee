@@ -1,5 +1,5 @@
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL?.replace(/\/$/, '')
-const publishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
+const supabaseUrl = import.meta.env?.VITE_SUPABASE_URL?.replace(/\/$/, '')
+const publishableKey = import.meta.env?.VITE_SUPABASE_PUBLISHABLE_KEY
 
 export const isBusinessDirectoryConfigured = Boolean(supabaseUrl && publishableKey)
 
@@ -38,22 +38,44 @@ function requireConfiguration() {
   }
 }
 
+const publicBusinessFields = [
+  'id',
+  'name',
+  'category',
+  'description',
+  'address',
+  'phone',
+  'business_email',
+  'website_url',
+  'logo_path',
+].join(',')
+
+export function slugifyBusinessName(name) {
+  const slug = String(name ?? '')
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80)
+    .replace(/-+$/g, '')
+
+  return slug || 'business'
+}
+
+export function getBusinessDirectoryPath(business) {
+  const id = String(business?.id ?? '').trim()
+  if (!id) return '/directory/'
+
+  return `/directory/${encodeURIComponent(id)}/${slugifyBusinessName(business.name)}/`
+}
+
 export async function getApprovedBusinesses({ signal } = {}) {
   requireConfiguration()
 
-  const fields = [
-    'id',
-    'name',
-    'category',
-    'description',
-    'address',
-    'phone',
-    'business_email',
-    'website_url',
-    'logo_path',
-  ].join(',')
   const params = new URLSearchParams({
-    select: fields,
+    select: publicBusinessFields,
     status: 'eq.approved',
     order: 'name.asc',
   })
@@ -63,6 +85,27 @@ export async function getApprovedBusinesses({ signal } = {}) {
   })
 
   return readResponse(response)
+}
+
+export async function getApprovedBusiness(businessId, { signal } = {}) {
+  requireConfiguration()
+
+  const id = String(businessId ?? '').trim()
+  if (!id || id.length > 200) return null
+
+  const params = new URLSearchParams({
+    select: publicBusinessFields,
+    id: `eq.${id}`,
+    status: 'eq.approved',
+    limit: '1',
+  })
+  const response = await fetch(`${supabaseUrl}/rest/v1/businesses?${params}`, {
+    headers: authHeaders,
+    signal,
+  })
+  const businesses = await readResponse(response)
+
+  return Array.isArray(businesses) ? businesses[0] ?? null : null
 }
 
 async function callRpc(functionName, values) {

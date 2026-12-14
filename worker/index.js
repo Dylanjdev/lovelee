@@ -446,6 +446,17 @@ export default {
       }
     }
 
+    const isDirectoryProfile = /^\/directory\/[^/]+\/[^/]+\/?$/.test(url.pathname)
+    if ((request.method === 'GET' || request.method === 'HEAD') && isDirectoryProfile) {
+      if (!url.pathname.endsWith('/')) {
+        url.pathname = `${url.pathname}/`
+        return Response.redirect(url.toString(), 308)
+      }
+
+      const profileShellUrl = new URL('/directory/_profile/', url)
+      return env.ASSETS.fetch(new Request(profileShellUrl, request))
+    }
+
     return env.ASSETS.fetch(request)
   },
 }

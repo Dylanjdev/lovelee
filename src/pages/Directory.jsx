@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import {
   attachBusinessLogo,
   getApprovedBusinesses,
+  getBusinessDirectoryPath,
   getBusinessLogoUrl,
   isBusinessDirectoryConfigured,
   submitBusinessListing,
@@ -37,11 +38,16 @@ const allowedLogoTypes = ['image/jpeg', 'image/png', 'image/webp']
 function BusinessCard({ business }) {
   const [logoFailed, setLogoFailed] = useState(false)
   const logoUrl = getBusinessLogoUrl(business.logo_path)
+  const profilePath = getBusinessDirectoryPath(business)
   const phoneHref = business.phone?.replace(/(?!^\+)[^\d]/g, '')
 
   return (
     <article className="directory-card">
-      <div className="directory-card__logo">
+      <Link
+        className="directory-card__logo"
+        to={profilePath}
+        aria-label={`View ${business.name}`}
+      >
         {logoUrl && !logoFailed ? (
           <img
             src={logoUrl}
@@ -52,28 +58,33 @@ function BusinessCard({ business }) {
         ) : (
           <span aria-hidden="true">{business.name.charAt(0).toUpperCase()}</span>
         )}
-      </div>
+      </Link>
       <div className="directory-card__body">
         <p className="directory-card__category">
           {categoryLabels[business.category] ?? 'Other'}
         </p>
-        <h3>{business.name}</h3>
+        <h3><Link to={profilePath}>{business.name}</Link></h3>
         {business.description && <p className="directory-card__description">{business.description}</p>}
         <address className="directory-card__contact">
           <span>{business.address}</span>
           {business.phone && <a href={`tel:${phoneHref}`}>{business.phone}</a>}
           {business.business_email && <a href={`mailto:${business.business_email}`}>{business.business_email}</a>}
         </address>
-        {business.website_url && (
-          <a
-            className="directory-card__website"
-            href={business.website_url}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Visit website <span aria-hidden="true">↗</span>
-          </a>
-        )}
+        <div className="directory-card__actions">
+          <Link className="directory-card__profile" to={profilePath}>
+            View details <span aria-hidden="true">→</span>
+          </Link>
+          {business.website_url && (
+            <a
+              className="directory-card__website"
+              href={business.website_url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Website <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
       </div>
     </article>
   )

@@ -88,6 +88,14 @@ export const seoPages = [
     lastModified: '2026-11-02',
   },
   {
+    path: '/lore-lodge',
+    label: 'LoveLEE Lore Lodge',
+    title: 'Lore Lodge | Immersive Lodging in Southwest Virginia',
+    description: 'LoveLEE Lore Lodge is a coming-soon creepy-cozy short-term stay inspired by Appalachian folklore, theatrical storytelling, and regional adventure.',
+    index: true,
+    lastModified: '2026-12-08',
+  },
+  {
     path: '/how-to-care-for-a-wooden-charcuterie-board',
     label: 'Wooden Charcuterie Board Care Guide',
     title: 'How to Oil a Wooden Charcuterie Board | LoveLeeVa',
@@ -120,9 +128,10 @@ export const seoPages = [
   {
     path: '/consign',
     label: 'Consign With LoveLeeVa',
-    title: 'Consignment Preview — Work in Progress | LoveLeeVa',
-    description: 'Preview LoveLeeVa’s work-in-progress consignment concept. The draft form does not submit an application, and program details may change.',
-    index: false,
+    title: 'Sell Your Local Goods With LoveLeeVa | Lee County, VA',
+    description: 'Tell LoveLeeVa what you make, learn about the 70/30 consignment split, and ask Heather to call about carrying your work in the store.',
+    index: true,
+    lastModified: '2026-12-01',
   },
   {
     path: '/directory',
@@ -131,6 +140,14 @@ export const seoPages = [
     description: 'Discover Lee County shops, restaurants, lodging, services, and local products while supporting the rural Virginia local economy.',
     index: true,
     lastModified: '2026-08-05',
+  },
+  {
+    path: '/directory/_profile',
+    label: 'Business Profile',
+    title: 'Local Business Profile | LoveLeeVa',
+    description: 'View details for a Lee County, Virginia business in the LoveLeeVa local business directory.',
+    index: false,
+    canonical: false,
   },
   {
     path: '/calendar',
@@ -205,7 +222,18 @@ export function normalizeRoutePath(pathname) {
 
 export function getSeoForPath(pathname) {
   const path = normalizeRoutePath(pathname)
-  return seoPages.find((page) => page.path === path) ?? { ...notFoundSeo, path }
+  const registeredPage = seoPages.find((page) => page.path === path)
+  if (registeredPage) return registeredPage
+
+  if (/^\/directory\/[^/]+\/[^/]+$/.test(path)) {
+    return {
+      ...seoPages.find((page) => page.path === '/directory/_profile'),
+      path,
+      canonical: true,
+    }
+  }
+
+  return { ...notFoundSeo, path }
 }
 
 export function robotsContentForPage(page) {
